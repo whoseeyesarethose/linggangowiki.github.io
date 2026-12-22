@@ -14,4 +14,5 @@ Edit the `UPDATES` array near the bottom of `index.html`. Each release supports 
 
 The intended publishing source is the `main` branch, root (`/`). The site will be available at:
 
-https://whoseeyesarethose.github.io/
+https://whoseeyesarethose.github.io/linggangowiki.github.io/
+
