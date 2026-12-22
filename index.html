@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111712">
+  <meta name="description" content="The Linggango Minecraft modpack changelog. See what's new, what changed, and what got fixed.">
+  <title>Linggango — Update Log</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111712;
+      --panel: #171f19;
+      --panel-2: #1d2820;
+      --line: #2c382e;
+      --text: #edf1e8;
+      --muted: #9ba99b;
+      --green: #a6e879;
+      --green-deep: #28452d;
+      --lime: #d5f2a7;
+      --amber: #f4c879;
+      --blue: #89c9e8;
+      --red: #f19b8d;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; }
+    body::before { content: ""; pointer-events: none; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 80% 5%, rgba(94,137,69,.13), transparent 38%), radial-gradient(ellipse at 7% 42%, rgba(103,136,72,.08), transparent 35%); }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { height: 76px; border-bottom: 1px solid rgba(184,205,175,.09); display: flex; align-items: center; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.035em; }
+    .brand-name { font-size: 17px; }
+    .brand-name span { color: var(--green); }
+    .voxel-mark { width: 30px; height: 30px; position: relative; transform: rotate(-8deg); }
+    .voxel-mark i { display: block; position: absolute; width: 13px; height: 13px; border: 1px solid rgba(255,255,255,.13); background: #7eb65b; box-shadow: inset -3px -3px 0 rgba(0,0,0,.12); }
+    .voxel-mark i:nth-child(1) { top: 0; left: 8px; background: #b7d986; }
+    .voxel-mark i:nth-child(2) { top: 10px; left: 0; background: #5f914b; }
+    .voxel-mark i:nth-child(3) { top: 10px; left: 15px; background: #83b85c; }
+    .top-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .top-links a:hover { color: var(--text); }
+    .top-links .nav-cta { color: var(--green); border: 1px solid #405b3e; border-radius: 7px; padding: 8px 12px; }
+    .hero { padding: 68px 0 44px; display: grid; grid-template-columns: 1.14fr .86fr; align-items: center; gap: 56px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); text-transform: uppercase; letter-spacing: .15em; font: 700 10px var(--mono); }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--green); box-shadow: 0 0 12px rgba(166,232,121,.6); }
+    h1 { font-size: clamp(48px, 7vw, 78px); line-height: .99; letter-spacing: -.075em; margin: 20px 0 19px; font-weight: 780; }
+    h1 .highlight { color: var(--green); }
+    .hero-copy { max-width: 510px; color: #a8b3a6; font-size: 15px; line-height: 1.8; margin: 0; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 27px; }
+    .button { border: 1px solid var(--line); background: #1a241c; color: var(--text); padding: 11px 15px; min-height: 43px; border-radius: 7px; font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; transition: transform .16s ease, border-color .16s ease, background .16s ease; cursor: pointer; }
+    .button:hover { transform: translateY(-2px); border-color: #6b8c5b; }
+    .button.primary { background: var(--green); color: #162013; border-color: var(--green); }
+    .button.primary:hover { background: var(--lime); }
+    .button svg { width: 15px; height: 15px; }
+    .hero-note { display: flex; align-items: center; gap: 8px; color: #8f9c8e; font: 11px var(--mono); margin-top: 20px; }
+    .hero-note .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); }
+    .latest-card { min-height: 310px; position: relative; overflow: hidden; padding: 24px; border: 1px solid #38483a; border-radius: 12px; background: linear-gradient(145deg, #243427 0%, #18231b 62%, #172019 100%); box-shadow: 0 22px 60px rgba(0,0,0,.2); }
+    .latest-card::before { content: ""; position: absolute; width: 210px; height: 210px; right: -36px; top: -48px; background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(166,232,121,.09) 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, rgba(166,232,121,.09) 31px 32px); transform: rotate(-15deg); mask-image: linear-gradient(135deg, black, transparent 78%); }
+    .latest-head { position: relative; display: flex; align-items: center; justify-content: space-between; }
+    .tiny-label { text-transform: uppercase; font: 700 10px var(--mono); letter-spacing: .14em; color: #a6b4a1; }
+    .demo-tag { border: 1px solid #665638; color: var(--amber); border-radius: 4px; font: 700 9px var(--mono); padding: 4px 6px; letter-spacing: .08em; }
+    .latest-version { position: relative; margin: 29px 0 0; display: flex; align-items: baseline; gap: 10px; }
+    .latest-version strong { font: 700 46px var(--mono); letter-spacing: -.09em; color: var(--lime); }
+    .latest-version span { font: 11px var(--mono); color: #a5b19f; }
+    .latest-card h2 { position: relative; font-size: 20px; letter-spacing: -.035em; margin: 3px 0 8px; }
+    .latest-card p { position: relative; max-width: 340px; color: #aab6a5; font-size: 12px; margin: 0; }
+    .latest-divider { height: 1px; background: #40503d; margin: 21px 0 16px; }
+    .latest-meta { position: relative; display: flex; justify-content: space-between; gap: 12px; color: #a6b2a2; font: 10px var(--mono); }
+    .latest-meta strong { color: #d8e5d1; font-weight: 600; }
+    .banner { display: flex; gap: 12px; align-items: flex-start; border: 1px solid #594d32; border-radius: 8px; background: rgba(74,57,29,.2); padding: 13px 15px; color: #e2c994; font-size: 12px; margin: 8px 0 64px; }
+    .banner svg { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 1px; color: var(--amber); }
+    .banner strong { color: #f0d6a4; }
+    .log-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 58px; align-items: start; padding-bottom: 88px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 22px; }
+    .section-kicker { font: 700 10px var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--green); }
+    h2.section-title { margin: 5px 0 0; font-size: 29px; letter-spacing: -.055em; line-height: 1.1; }
+    .result-count { white-space: nowrap; color: var(--muted); font: 10px var(--mono); padding-bottom: 4px; }
+    .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-block: 1px solid var(--line); padding: 13px 0; margin-bottom: 26px; }
+    .search-wrap { min-width: 180px; flex: 1 1 180px; position: relative; }
+    .search-wrap svg { position: absolute; width: 15px; height: 15px; left: 11px; top: 50%; transform: translateY(-50%); color: #819082; }
+    .search { width: 100%; height: 36px; background: #161e18; border: 1px solid #2c382e; border-radius: 6px; color: var(--text); padding: 0 10px 0 34px; font-size: 11px; }
+    .search::placeholder { color: #798678; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .filter { height: 32px; border: 1px solid transparent; background: transparent; border-radius: 5px; color: #9daa9c; padding: 0 9px; font: 600 10px var(--mono); cursor: pointer; transition: .15s ease; }
+    .filter:hover { background: #1d281f; color: var(--text); }
+    .filter.active { color: var(--green); border-color: #40563c; background: #1d2a1e; }
+    .timeline { position: relative; }
+    .timeline::before { content: ""; position: absolute; width: 1px; background: #344335; top: 15px; bottom: 12px; left: 7px; }
+    .release { position: relative; margin-left: 27px; margin-bottom: 22px; border: 1px solid #2e3b30; border-radius: 9px; background: linear-gradient(140deg, rgba(27,37,29,.96), rgba(22,30,24,.96)); overflow: hidden; scroll-margin-top: 96px; }
+    .release::before { content: ""; width: 9px; height: 9px; border: 2px solid var(--bg); background: var(--green); position: absolute; border-radius: 50%; left: -25px; top: 24px; z-index: 1; box-shadow: 0 0 0 1px #689653, 0 0 14px rgba(166,232,121,.25); }
+    .release-top { display: flex; align-items: center; gap: 12px; padding: 17px 19px 13px; }
+    .version-pill { padding: 5px 8px; border-radius: 4px; color: #182116; background: var(--green); font: 700 11px var(--mono); white-space: nowrap; }
+    .release-title { margin: 0; font-size: 15px; letter-spacing: -.025em; font-weight: 700; }
+    .release-date { margin-left: auto; white-space: nowrap; color: #879586; font: 10px var(--mono); }
+    .release-summary { padding: 0 19px 14px; color: #a8b4a6; font-size: 11px; margin: 0; }
+    .change-list { list-style: none; margin: 0; padding: 0 19px 17px; display: grid; gap: 9px; }
+    .change { display: grid; grid-template-columns: 65px 1fr; gap: 11px; align-items: start; font-size: 11px; line-height: 1.6; color: #d0d8cb; }
+    .change-type { display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; padding: 3px 5px; font: 700 9px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+    .type-feature { color: var(--green); background: rgba(91,136,66,.18); }
+    .type-fix { color: var(--blue); background: rgba(64,119,147,.2); }
+    .type-content { color: #d4b6f2; background: rgba(126,82,157,.2); }
+    .type-performance { color: var(--amber); background: rgba(154,112,43,.19); }
+    .release-foot { border-top: 1px solid #29362b; padding: 10px 19px; display: flex; justify-content: space-between; align-items: center; color: #879484; font: 9px var(--mono); }
+    .release-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .release-tags span { border: 1px solid #364237; border-radius: 4px; padding: 3px 6px; }
+    .sidebar { position: sticky; top: 25px; }
+    .side-card { border: 1px solid #2c382e; border-radius: 8px; background: rgba(24,33,26,.85); padding: 17px; margin-bottom: 13px; }
+    .side-title { color: #e1e9dc; margin: 0 0 13px; font-size: 12px; letter-spacing: -.01em; }
+    .release-map { display: grid; gap: 2px; }
+    .map-link { display: flex; justify-content: space-between; align-items: center; color: #aab6a6; padding: 8px 7px; border-radius: 5px; font: 10px var(--mono); transition: .15s ease; }
+    .map-link:hover { background: #233025; color: var(--green); }
+    .map-link span:last-child { color: #748273; font-size: 9px; }
+    .side-note { color: #9eaa9b; font-size: 10px; line-height: 1.75; margin: 0; }
+    .side-note strong { color: #d9e4d5; }
+    .side-link { color: var(--green); font: 10px var(--mono); display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; }
+    .side-link:hover { color: var(--lime); }
+    .side-link svg { width: 13px; height: 13px; }
+    .empty-state { display: none; padding: 34px; border: 1px dashed #3b4b3c; border-radius: 8px; text-align: center; color: var(--muted); font-size: 12px; }
+    .empty-state strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 5px; }
+    .footer { border-top: 1px solid #28342a; padding: 25px 0 30px; color: #849183; font: 10px var(--mono); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .footer-brand { color: #d4dfd0; font-family: var(--sans); font-weight: 700; }
+    .footer-brand span { color: var(--green); }
+    .footer-note { text-align: right; }
+    .pixel-line { height: 3px; background: repeating-linear-gradient(90deg, #406447 0 14px, #75944e 14px 20px, transparent 20px 25px); opacity: .55; margin-bottom: 23px; }
+    @media (max-width: 850px) {
+      .hero { gap: 32px; grid-template-columns: 1fr .9fr; }
+      .log-layout { grid-template-columns: minmax(0, 1fr) 225px; gap: 28px; }
+      .sidebar { top: 15px; }
+      .top-links { gap: 16px; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 34px, 540px); }
+      .topbar { height: 65px; }
+      .top-links { gap: 13px; font-size: 11px; }
+      .top-links .nav-cta { padding: 7px 9px; }
+      .hero { padding: 52px 0 32px; grid-template-columns: 1fr; gap: 29px; }
+      h1 { font-size: clamp(53px, 14vw, 74px); }
+      .latest-card { min-height: 0; }
+      .banner { margin-bottom: 46px; }
+      .log-layout { grid-template-columns: 1fr; gap: 25px; padding-bottom: 60px; }
+      .sidebar { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .side-card { margin: 0; }
+      .section-head { align-items: end; }
+      .release-top { flex-wrap: wrap; gap: 9px; }
+      .release-date { margin-left: auto; }
+    }
+    @media (max-width: 430px) {
+      .shell { width: calc(100% - 28px); }
+      .top-links a:not(.nav-cta) { display: none; }
+      .brand-name { font-size: 15px; }
+      .hero { padding-top: 42px; }
+      .hero-copy { font-size: 13px; }
+      .latest-card { padding: 19px; }
+      .toolbar { align-items: stretch; }
+      .search-wrap { flex-basis: 100%; }
+      .filter-row { gap: 2px; }
+      .filter { padding-inline: 7px; }
+      .release { margin-left: 22px; }
+      .release::before { left: -20px; }
+      .release-top { padding-inline: 13px; }
+      .release-summary { padding-inline: 13px; }
+      .change-list { padding-inline: 13px; }
+      .release-foot { padding-inline: 13px; }
+      .change { grid-template-columns: 59px 1fr; gap: 8px; }
+      .sidebar { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-note { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="Linggango home">
+        <span class="voxel-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">ling<span>gango</span></span>
+      </a>
+      <nav class="top-links" aria-label="Main navigation">
+        <a href="#updates">Updates</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#updates">Read the changelog <span aria-hidden="true">↘</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">Minecraft modpack · change log</div>
+        <h1 id="hero-title">Every change,<br><span class="highlight">block by block.</span></h1>
+        <p class="hero-copy">The latest news from the Linggango world. New adventures, fresh features, fixes, and all the little details that make each build better.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#updates">Explore updates <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#about">About the pack <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-note"><span class="dot"></span> COMMUNITY PACK · BUILT ONE UPDATE AT A TIME</div>
+      </div>
+      <article class="latest-card" aria-label="Latest sample release">
+        <div class="latest-head"><span class="tiny-label">Latest release</span><span class="demo-tag">SAMPLE CONTENT</span></div>
+        <div class="latest-version"><strong>1.4.0</strong><span>PREVIEW BUILD</span></div>
+        <h2>Into the Overgrowth</h2>
+        <p>A sample release card to show how a featured pack update can look. Swap in your real release title and summary.</p>
+        <div class="latest-divider"></div>
+        <div class="latest-meta"><span>RELEASED <strong>Apr 22, 2025</strong></span><span>3 HIGHLIGHTS</span></div>
+      </article>
+    </section>
+
+    <div class="shell">
+      <aside class="banner" aria-label="Sample content notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
+        <div><strong>Preview content:</strong> the releases below are examples, not official Linggango update notes. Replace the sample versions, dates, and changes in the <code>UPDATES</code> list in <code>index.html</code> before publishing.</div>
+      </aside>
+    </div>
+
+    <section class="shell log-layout" id="updates" aria-labelledby="updates-title">
+      <div class="log-main">
+        <div class="section-head">
+          <div><div class="section-kicker">The changelog</div><h2 class="section-title" id="updates-title">Updates &amp; patch notes</h2></div>
+          <div class="result-count" id="result-count" aria-live="polite">3 SAMPLE RELEASES</div>
+        </div>
+        <div class="toolbar" role="search">
+          <label class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.3 4.3"/></svg>
+            <input id="search" class="search" type="search" placeholder="Search updates…" aria-label="Search updates">
+          </label>
+          <div class="filter-row" role="group" aria-label="Filter updates by type">
+            <button class="filter active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="feature" aria-pressed="false">Features</button>
+            <button class="filter" type="button" data-filter="content" aria-pressed="false">Content</button>
+            <button class="filter" type="button" data-filter="fix" aria-pressed="false">Fixes</button>
+            <button class="filter" type="button" data-filter="performance" aria-pressed="false">Performance</button>
+          </div>
+        </div>
+        <div class="timeline" id="timeline" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state"><strong>No updates found</strong>Try another search or choose a different filter.</div>
+      </div>
+
+      <aside class="sidebar" id="about" aria-label="About this changelog">
+        <section class="side-card">
+          <h3 class="side-title">Release map <span aria-hidden="true">↘</span></h3>
+          <nav class="release-map" id="release-map" aria-label="Jump to a release"></nav>
+        </section>
+        <section class="side-card">
+          <h3 class="side-title">About Linggango</h3>
+          <p class="side-note">A Minecraft modpack, made for <strong>your next big adventure.</strong> Use this space for your pack's focus, community, and the kind of worlds you want players to explore.</p>
+          <a class="side-link" href="#top">Back to the top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell"><div class="pixel-line" aria-hidden="true"></div>
+      <div class="footer-inner"><div class="footer-brand">ling<span>gango</span> <span style="color:#849183;font-weight:400">· Minecraft modpack changelog</span></div><div class="footer-note">An unofficial community page · Minecraft is a trademark of Microsoft</div></div>
+    </div>
+  </footer>
+
+  <script>
+    // Replace these clearly labeled demo entries with the pack's real release notes.
+    // Each change uses: type (feature/content/fix/performance), text, and optional platform.
+    const UPDATES = [
+      {
+        id: "release-1-4-0", version: "1.4.0", title: "Into the Overgrowth", date: "Apr 22, 2025", dateISO: "2025-04-22", channel: "MAJOR UPDATE",
+        summary: "A sample major-release entry. Use this space to introduce the theme and the biggest changes in a real Linggango update.",
+        tags: ["WORLD", "ADVENTURE", "SAMPLE"],
+        changes: [
+          { type: "feature", text: "Example: add a new exploration feature or gameplay system to describe what players can look forward to." },
+          { type: "content", text: "Example: call out a new biome, quest line, structure, or collection of mods included in this pack release." },
+          { type: "performance", text: "Example: note a pack configuration or performance improvement, with any useful player-facing detail." }
+        ]
+      },
+      {
+        id: "release-1-3-2", version: "1.3.2", title: "A Few Rough Edges", date: "Mar 08, 2025", dateISO: "2025-03-08", channel: "PATCH UPDATE",
+        summary: "A sample patch-note entry for smaller fixes and tidy-ups between bigger releases.",
+        tags: ["FIXES", "SAMPLE"],
+        changes: [
+          { type: "fix", text: "Example: describe a corrected mod setting or a bug players reported." },
+          { type: "fix", text: "Example: mention an updated dependency or a resolved compatibility issue." }
+        ]
+      },
+      {
+        id: "release-1-3-0", version: "1.3.0", title: "New Trails to Follow", date: "Feb 14, 2025", dateISO: "2025-02-14", channel: "CONTENT UPDATE",
+        summary: "A sample content-release entry. Replace these examples with the actual history of your pack.",
+        tags: ["EXPLORATION", "SAMPLE"],
+        changes: [
+          { type: "content", text: "Example: introduce a new destination, mod, or handcrafted challenge." },
+          { type: "feature", text: "Example: explain a new quality-of-life feature and how players can use it." },
+          { type: "fix", text: "Example: include a small fix that rounds out the release." }
+        ]
+      }
+    ];
+
+    const typeLabels = { feature: "Feature", content: "Content", fix: "Fix", performance: "Perf" };
+    const typeNames = { feature: "Features", content: "Content", fix: "Fixes", performance: "Performance" };
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+    const timeline = document.getElementById("timeline");
+    const emptyState = document.getElementById("empty-state");
+    const searchInput = document.getElementById("search");
+    const resultCount = document.getElementById("result-count");
+    let activeFilter = "all";
+
+    function makeReleaseCard(release) {
+      const changes = release.changes.map(change => `
+        <li class="change">
+          <span class="change-type type-${escapeHTML(change.type)}">${escapeHTML(typeLabels[change.type] || "Note")}</span>
+          <span>${escapeHTML(change.text)}</span>
+        </li>`).join("");
+      const tags = release.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("");
+      const summary = escapeHTML(release.summary);
+      return `<article class="release" id="${escapeHTML(release.id)}" data-release="${escapeHTML(release.version)}">
+        <div class="release-top"><span class="version-pill">v${escapeHTML(release.version)}</span><h3 class="release-title">${escapeHTML(release.title)}</h3><time class="release-date" datetime="${escapeHTML(release.dateISO)}">${escapeHTML(release.date)}</time></div>
+        <p class="release-summary">${summary}</p>
+        <ul class="change-list">${changes}</ul>
+        <div class="release-foot"><span>${escapeHTML(release.channel)}</span><div class="release-tags">${tags}</div></div>
+      </article>`;
+    }
+
+    function render() {
+      const query = searchInput.value.trim().toLowerCase();
+      const visible = UPDATES.filter(release => {
+        const matchesFilter = activeFilter === "all" || release.changes.some(change => change.type === activeFilter);
+        const searchable = [release.version, release.title, release.date, release.summary, ...release.tags, ...release.changes.map(change => change.text)].join(" ").toLowerCase();
+        return matchesFilter && (!query || searchable.includes(query));
+      });
+      timeline.innerHTML = visible.map(makeReleaseCard).join("");
+      emptyState.style.display = visible.length ? "none" : "block";
+      resultCount.textContent = `${visible.length} SAMPLE RELEASE${visible.length === 1 ? "" : "S"}`;
+    }
+
+    document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll(".filter").forEach(item => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      render();
+    }));
+    searchInput.addEventListener("input", render);
+
+    document.getElementById("release-map").innerHTML = UPDATES.map(release =>
+      `<a class="map-link" href="#${escapeHTML(release.id)}"><span>v${escapeHTML(release.version)} · ${escapeHTML(release.title)}</span><span>↗</span></a>`
+    ).join("");
+    render();
+  </script>
+</body>
+</html>
